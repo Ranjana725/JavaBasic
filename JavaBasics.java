@@ -1828,14 +1828,21 @@ public static void hollow_rhombus(int n){
             }
          }
          //swap
-         int temp = arr[i];
-         arr[i] = arr[minPos];
-         arr[minPos] = temp;
+         int temp = arr[minPos];
+         arr[minPos] = arr[i]; 
+         arr[i] = temp;
     }
-    System.out.println();
+   }
+   public static void printArr(int arr[]){
+        for(int i=0;i<arr.length;i++){
+            System.out.print(arr[i]+" ");
+        }
+        System.out.println();
    }
    public static void main(String args[]){
-    int arr[] = {5,4,1,4,3};
+    int arr[] = {5,2,1,4,3};
+    selectionSort(arr);
+    printArr(arr);
 
    }
   }
