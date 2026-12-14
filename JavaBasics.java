@@ -1654,7 +1654,29 @@ public static void hollow_rhombus(int n){
  public static void main (String args[]){
     int number[]= {2,4,6,8,10};
     printSubarrays(number);
- }*/
+ }
+ //Max Subarray sum brute force
+ public static void maxSubarrays{int numbers[]){
+ int currSum = 0;
+ int maxSum = Integer.MIN_VALUE;
+
+ for(int i = 0 ; i<numbers.length;i++) {
+ int start = i;
+ for(int j=i;j<number.length;j++){
+ int end = j;
+ currSum = 0;
+ for(int k =start;k<=end ; k++){
+    currSum += numbers[k];
+    }
+     System.out,println(currSum);
+    if(maxSum < currSum){
+       maxSum = currSum){
+    }
+  }
+}
+    System.out.println("max sum = " + maxSum);
+    }
+
  //Max Subarray sum 
  public static void maxSubarraySum(int numbers[]){
     int currSum = 0;
@@ -1684,7 +1706,140 @@ public static void hollow_rhombus(int n){
     int numbers[] = {1,-2,6,-1,3};
     maxSubarraySum(numbers);
   }
-}
+
+//max subarray sum kadane's algorithm
+ public static void kadanes(int numbers[]){
+     int ms = Integer.MIN_VALUE;
+     int cs = 0;
+
+     for (int i=0;i<numbers.length;i++){
+         cs = cs + numbers[i];
+         if(cs < 0 ){
+            cs = 0;
+         }
+         ms = Math.max(cs,ms);
+     }
+     System.out.println("our max subarray sum is : "+ms);
+   }
+   public static void main (String args[]){
+    int numbers[] = {-2,-3,4,-1,-2,1,5,-3};
+    kadanes(numbers);
+   }
+   //trapped rainwater problem
+  public static int trappedRainwater(int height[]){
+    int n = height.length;
+     //calculate left max boundry - array
+     int leftMax[] = new int[n];
+     leftMax[0] = height[0];
+     for(int i =1 ;i<n;i++){
+        leftMax[i] = Math.max(height[i],leftMax[i-1]);
+     }
+     //calculate right max boundary - array
+     int rightMax[] = new int[n];
+     rightMax[n-1] = height[n-1];
+     for(int i=n-2;i>=0;i--){
+        rightMax[i] = Math.max(height[i],rightMax[i+1]);
+     }
+
+     int trappewater = 0;
+     //loop
+     for(int i=0;i<n;i++){
+        int waterLevel = Math.min(leftMax[i], rightMax[i]);
+        trappewater += waterLevel - height[i];
+     }
+     return trappewater;
+
+     //loop 
+     //waterLevel = min(leftmax boundry,rightmax boundry)
+     //trapped water = waterLevel - height[i]
+  }
+  public static void main (String args[]){
+    int height[]={4,2,0,6,3,2,5};
+    System.out.println("Trapped Rainwater: " + trappedRainwater(height));
+  }
+  //buy and sell stock - max profit
+  public static int buyAndSellStocks(int prices[]){
+    int buyPrice = Integer.MAX_VALUE;
+    int maxProfit = 0;
+    for(int i = 0 ; i< prices.length ; i++){
+        if(buyPrice < prices[i]){//profit
+            int profit = prices[i] - buyPrice;// today's profit
+            maxProfit = Math.max(maxProfit,profit);
+        }
+        else {
+            buyPrice = prices[i];
+        }
+    }
+    return maxProfit;
+  }
+  public static void main (String args[]){
+    int prices[] = {7,1,5,3,6,4};
+    System.out.println(buyAndSellStocks(prices));
+  }
+ //finding number twice in an array
+  public static boolean findDuplicate(int numbers[]){
+    int n = numbers.length;
+    for(int i =0 ;i<n;i++){
+        for(int j=i+1;j<n;j++){
+            if(numbers[i] == numbers[j]){
+                return true;
+            }
+        }
+    } 
+     return false;
+    }
+    public static void main(String args[]){
+        int numbers[] = {2,3,4,1,4,5};
+        System.out.println(findDuplicate(numbers));
+    }
+   //Sorting algorithms
+   //Bubble sort
+    public static void bubbleSort(int arr[]){
+        for(int turn=0; turn<arr.length-1;turn++){
+           for(int j=0;j<arr.length-1-turn;j++){
+            if(arr[j] > arr[j+1]){
+           //swap
+           int temp = arr[j];
+              arr[j] = arr[j+1];
+              arr[j+1] = temp;
+            }
+           } 
+        }
+    }
+
+    public static void printArr(int arr[]){
+        for(int i=0;i<arr.length;i++){
+            System.out.print(arr[i]+" ");
+        }
+        System.out.println();
+    }
+    public static void main(String args[]){
+        int arr[] = {5,4,1,3,2};
+        bubbleSort(arr);
+        printArr(arr);
+    }*/
+   //selection sort
+   public static void selectionSort(int arr[]){
+        for(int i =0;i<arr.length;i++){
+         int minPos=i;
+         for(int j=i+1;j<arr.length;j++){
+            if(arr[minPos] > arr[j]){
+                minPos = j;
+            }
+         }
+         //swap
+         int temp = arr[i];
+         arr[i] = arr[minPos];
+         arr[minPos] = temp;
+    }
+    System.out.println();
+   }
+   public static void main(String args[]){
+    int arr[] = {5,4,1,4,3};
+
+   }
+  }
+
 
 
 
